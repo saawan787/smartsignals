@@ -1,0 +1,670 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AcunX  | SmartSignals</title>
+	<meta name="Keywords" content=""/>
+	<meta name="description" content="AcunX is a programmatic innovation company reimagining the future of media and creative solutions.">
+	<meta property="og:image" content="images/logo.png">
+	<meta property="og:image:type" content="image/png">
+	<meta property="og:image:width" content="436">
+	<meta property="og:image:height" content="228">
+	<meta property="og:description" content="AcunX is a programmatic innovation company reimagining the future of media and creative solutions.">
+	<meta property="og:title" content="AcunX  | SmartSignals">
+	<meta property="og:url" content="">
+	<link rel="icon" href="/images/icons/favicon.ico" type="image/icon type">
+	
+	<link rel="icon" type="image/png" sizes="32x32" href="images/icons/favicon-32x32.png">
+	<link rel="icon" type="image/png" sizes="16x16" href="images/icons/favicon-16x16.png">
+	<meta name="apple-touch-icon" sizes="180x180" content="images/icons/apple-touch-icon.png">
+	<meta name="apple-mobile-web-app-capable" content="yes">
+	<meta name="apple-mobile-web-app-status-bar-style" content="black">
+	<meta name="msapplication-TileColor" content="#00a300">
+	<meta name="theme-color" content="#ffffff">
+	<meta name="format-detection" content="telephone=no">
+	<!-- Google Analytics removed for local-only deployment -->
+    <!-- <script async src="https://www.googletagmanager.com/gtag/js?id=G-VB4G2CDCMW"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+    
+      gtag('config', 'G-VB4G2CDCMW');
+    </script> -->
+    <link rel="stylesheet" href="styles/app.css">
+	<style>
+		.showcase-hero .showcase-title {
+			font-size: 5rem !important;
+			font-weight: 700 !important;
+		}
+		@media (max-width: 768px) {
+			.showcase-hero .showcase-title {
+				font-size: 3rem !important;
+			}
+		}
+	</style>
+
+	<script type="text/javascript" src="js/jquery-3.7.1.min.js"></script>
+	<script type="text/javascript" src="js/bootstrap.bundle.min.js"></script>
+	<!-- Google reCAPTCHA removed for local-only deployment -->
+	<!-- <script src="https://www.google.com/recaptcha/api.js" async defer></script> -->
+</head>
+
+<body>
+	<!-- Header -->
+	<header>
+		<div class="container">
+			<nav class="navbar navbar-expand-lg navbar-dark d-flex justify-content-between align-items-center">
+				<a class="navbar-brand d-flex align-items-center" href="https://acunexus.com/">
+					<img src="images/logo.png" alt="logo"> 			
+				</a>
+
+				<!-- Toggler -->
+				<button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarContent">
+					<span class="navbar-toggler-icon"></span>
+				</button>
+
+				<!-- Navbar Links (removed per requirements) -->
+				<div class="collapse navbar-collapse justify-content-end" id="navbarContent"></div>
+
+			</nav>
+		</div>
+	</header>
+
+	<main class="showcase-main">
+		<div class="container-fluid px-4 px-lg-5">
+			<!-- Hero Title -->
+			<div class="showcase-hero text-center">
+				<h1 class="showcase-title">SmartSignals</h1>
+				<!-- <div class="showcase-title-gradient"></div> -->
+			</div>
+
+			<!-- Controls & Grid -->
+			<div class="showcase-content">
+				<!-- Filter Bar -->
+				<div class="row g-3 showcase-filter-bar">
+                <!-- Search -->
+					<div class="col-md-3">
+						<div class="showcase-search-wrapper">
+							<input type="text" id="search-input" class="form-control showcase-input" placeholder="Search">
+							<svg class="showcase-search-icon" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+                        </svg>
+                    </div>
+                </div>
+
+                <!-- Vertical Select -->
+					<div class="col-md-3">
+						<select id="vertical-select" class="form-select showcase-select">
+                        <option value="All">Vertical</option>
+                        <option value="Retail & Fashion">Retail & Fashion</option>
+                        <option value="Automotive">Automotive</option>
+                        <option value="Entertainment">Entertainment</option>
+                        <option value="Food & Beverages">Food & Beverages</option>
+                        <option value="Real Estate">Real Estate</option>
+                        <option value="Healthcare & Pharma">Healthcare & Pharma</option>
+                        <option value="BFSI">BFSI</option>
+                        <option value="E-commerce">E-commerce</option>
+                        <option value="Travel">Travel</option>
+                        <option value="FMCG">FMCG</option>
+                    </select>
+                </div>
+
+                <!-- Creative Type Select -->
+					<div class="col-md-3">
+						<select id="creative-select" class="form-select showcase-select">
+                        <option value="All">Creative type</option>
+                        <option value="Banner">Banner</option>
+                        <option value="Video">Video</option>
+                    </select>
+                </div>
+
+                <!-- Devices Select -->
+					<div class="col-md-3">
+						<select id="device-select" class="form-select showcase-select">
+                        <option value="" disabled selected hidden>Devices</option>
+                        <option value="Desktop">Desktop</option>
+                        <option value="Mobile">Mobile</option>
+                        <option value="CTV">CTV</option>
+                    </select>
+                </div>
+            </div>
+
+            <!-- Ad Grid Container -->
+				<div id="ad-grid" class="row g-4 showcase-grid">
+                <!-- Cards will be injected here by jQuery -->
+            </div>
+
+            <!-- No Results State -->
+				<div id="no-results" class="d-none text-center py-5">
+					<p class="text-muted mb-3">No ad formats found matching your criteria.</p>
+					<button id="clear-filters" class="btn btn-primary">Clear all filters</button>
+				</div>
+            </div>
+        </div>
+    </main>
+    
+	<!-- Footer -->
+	<footer>
+		<div class="container">
+			<div class="row">
+				<div class="col-12"><img src="images/logo.png" alt="logo" class="mb-5"></div>
+				<div class="col-md-6 mb-4">
+					
+					<h4 class="fw-bold mb-3 text-light">Get in touch</h4>
+					<p class="text-light mb-3">Want to work with us, work for us, or just geek out about programmatic?<br>Either way, hit us up — we're all ears.</p>
+					<a href="https://www.linkedin.com/company/acunexusinnovation/" target="_blank" class="linkedin"><img src="./images/linkedin.png" alt="linkedin"></a>
+				</div>
+				<div class="col-md-3 mb-4">
+					<p>+91 9270225988</p>
+					<a href="mailto:innovation@acunexus.com">innovation@acunexus.com</a>
+					<p><h4>USA</h4></p>
+					<p class="mt-3">30 N Gould St Ste R Sheridan, WY 82801 USA</p>
+					<p><h4>India</h4></p>
+					<p class="mt-3">Platinum 9, Near Audi Showroom, Baner, Pune - 411045, India</p>
+				</div>
+			</div>
+			<div class="footer-bottom mt-4">
+			
+			<a href="privacy.php" class="small">Privacy & Compliance</a>
+			<hr class="my-2">
+			<div class="d-flex justify-content-between text-white small">
+				<div>BUILDING THE FUTURE OF PROGRAMMATIC TOGETHER</div>
+				<div>Copyright © <span id="currentYear"></span> Acunexus Innovations LLC</div>
+			</div>
+			</div>
+		</div>
+	</footer>
+
+	<!-- Reach Us Modal -->
+	<div class="modal fade" id="reachUs" tabindex="-1" aria-labelledby="reachUs" aria-hidden="true">
+	  <div class="modal-dialog modal-dialog-scrollable modal-dialog-centered modal-lg">
+	    <div class="modal-content">
+	      <div class="modal-header">
+	        <h1 class="modal-title fs-5">Reach Us</h1>
+	        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+	      </div>
+	      <div class="modal-body">
+			<div id="form-message" class="alert d-none mb-3"></div>
+			<form id="reachUsForm" method="POST" action="process-contact.php">
+				<!-- Security Fields -->
+				<input type="hidden" name="form_start_time" id="form_start_time" value="">
+				<!-- Honeypot field (hidden from users, bots will fill it) -->
+				<div style="position: absolute; left: -9999px; opacity: 0; pointer-events: none;" aria-hidden="true">
+					<label for="website_url">Website URL (leave blank)</label>
+					<input type="text" id="website_url" name="website_url" tabindex="-1" autocomplete="off">
+				</div>
+				
+				<div class="row">
+					<div class="col-md-6">
+						<div class="form-group mb-4">
+							<label for="first-name" class="col-form-label">First Name</label><span class="text-danger small ms-2">*</span>
+							<input type="text" class="form-control" id="first-name" name="first_name" required>
+						</div>
+					</div>
+					<div class="col-md-6">
+						<div class="form-group mb-4">
+							<label for="last-name" class="col-form-label">Last Name</label><span class="text-danger small ms-2">*</span>
+							<input type="text" class="form-control" id="last-name" name="last_name" required>
+						</div>
+					</div>
+					<div class="col-md-6">
+						<div class="form-group mb-4">
+							<label for="company-name" class="col-form-label">Company Name</label><span class="text-danger small ms-2">*</span>
+							<input type="text" class="form-control" id="company-name" name="company_name" required>
+						</div>
+					</div>
+					<div class="col-md-6">
+						<div class="form-group mb-4">
+							<label for="company-email" class="col-form-label">Company Email</label><span class="text-danger small ms-2">*</span>
+							<input type="email" class="form-control" id="company-email" name="company_email" required>
+						</div>
+					</div>
+					<div class="col-md-6">
+						<div class="form-group mb-4">
+							<label for="role" class="col-form-label">Role</label><span class="text-danger small ms-2">*</span>
+							<select name="role" id="role" class="form-control" required>
+								<option value="">--</option>
+								<option value="Media Planning">Media Planning</option>
+								<option value="Buying">Buying</option>
+								<option value="Designer">Designer</option>
+								<option value="Operations">Operations</option>
+								<option value="Analytics">Analytics</option>
+								<option value="Other">Other</option>
+							</select>
+						</div>
+					</div>
+				</div>
+			  
+			 
+			  <div class="form-group ">
+				<label for="message-text" class="col-form-label">Tell us more to help you better</label>
+				<textarea class="form-control" id="message-text" name="message" rows="4"></textarea>
+			  </div>
+			  
+			  <!-- reCAPTCHA removed for local-only deployment -->
+			  <!-- <div class="form-group mb-3" style='display: none;'>
+				<div class="g-recaptcha" data-sitekey="6LfnYS8sAAAAAHg_bh9z2K5hFQDGEl3WyjXvD2sS"></div>
+				<div id="recaptcha-error" class="text-danger small mt-1 d-none">Please complete the CAPTCHA verification.</div>
+			  </div> -->
+			</form>
+	      </div>
+	      <div class="modal-footer border-0">
+	        <button type="button" class="btn btn-secondary py-2" data-bs-dismiss="modal">Close</button>
+	        <button type="submit" form="reachUsForm" class="btn btn-primary py-2" id="submitBtn">Submit</button>
+	      </div>
+	    </div>
+	  </div>
+	</div>
+
+	<!-- Showcase-specific JavaScript -->
+    <script>
+        $(document).ready(function() {
+            
+            // --- 1. Data ---
+            const adFormats = [
+                {
+                    id: 'dynamic-expand',
+                    title: 'DynamicExpand Ad',
+                    device: 'Desktop',
+                    vertical: 'Retail & Fashion',
+                    creativeType: 'Banner',
+                    description: 'Interactive two-state ad format that transitions from a compact teaser to a fully expanded creative. At first, users see the collapsed banner. With a click, it smoothly expands into a larger, animated panel to deliver a richer brand message. A close button in the corner ensures the ad can be dismissed at any time, giving users full control.',
+                    features: [
+                        'Dual format: Starts collapsed, expands on click',
+                        'Smooth animation: Engages attention during transition'
+                    ],
+                    previewUrl: '/ads/expandable/300x250/'
+                },
+                {
+                    id: 'scroll-activated',
+                    title: 'Scroll Activated Ad',
+                    device: 'Desktop',
+                    vertical: 'Automotive',
+                    creativeType: 'Banner',
+                    description: 'Seamlessly woven into webpage content, this ad comes to life as users scroll. Designed to take over the full width of the screen and adapt its height for an immersive feel, it creates a dynamic storytelling space. With options like parallax motion, static visuals, and interactive overlays, it keeps audiences engaged without disrupting their browsing flow.',
+                    features: [
+                        'Full-width immersive experience',
+                        'Parallax motion and interactive overlays available'
+                    ],
+                    previewUrl: '/ads/interscroller/preview.html'
+                },
+                {
+                    id: 'roll-explore',
+                    title: 'RollExplore Cube',
+                    device: 'Desktop',
+                    vertical: 'BFSI',
+                    creativeType: 'Banner',
+                    description: 'Dynamic and interactive, this ad format brings your visuals to life through a rotating 3D cube experience. The cube can autoplay or be user-controlled, offering a truly engaging and immersive interaction. Fully customizable across various sizes, it\'s versatile and adaptable for any ad placement. This panoramic 3D experience elevates brand storytelling and delivers deeper engagement than traditional flat images or videos.',
+                    features: [
+                        '3D rotating cube experience',
+                        'Autoplay or user-controlled',
+                        'Fully customizable sizes'
+                    ],
+                    previewUrl: '/ads/cube/'
+                },
+                {
+                    id: 'canvas-ad',
+                    title: 'Canvas Ad',
+                    device: 'Desktop',
+                    vertical: 'E-commerce',
+                    creativeType: 'Banner',
+                    description: 'Transform the entire webpage into a brand canvas. This format places your creatives as the site\'s background, wrapping users in an immersive brand experience. With a single click, audiences are directed straight to the landing page.',
+                    features: [
+                        'Full webpage background integration',
+                        'Single-click navigation to landing page'
+                    ]
+                },
+                {
+                    id: 'push-play',
+                    title: 'PushPlay Ad',
+                    device: 'Desktop',
+                    vertical: 'Entertainment',
+                    creativeType: 'Video',
+                    description: 'Interactive, customizable ad format that brings your brand story to life with layered engagement. The ad displays up to three clickable items (buttons), each unlocking a dedicated display/video panel upon interaction creating a fully branded environment that reinforces your campaign message.',
+                    features: [
+                        'Interactive elements: Up to 3 clickable buttons, each tied to unique video content',
+                        'Layered engagement with dedicated panels'
+                    ]
+                },
+                {
+                    id: 'overlay-x',
+                    title: 'OverlayX Ad',
+                    device: 'Desktop',
+                    vertical: 'BFSI',
+                    creativeType: 'Video',
+                    description: 'Customisable, multimedia-rich ad format that transforms a standard banner into an immersive fullscreen experience. The ad can incorporate both images and videos, giving brands full creative freedom. Upon hover or click, the unit expands seamlessly and plays your chosen content—whether it\'s a striking visual gallery, a video story, or a blend of both.',
+                    features: [
+                        'Trigger options: Expand on hover or click',
+                        'Customisable content: Mix images + videos in one experience'
+                    ]
+                },
+                {
+                    id: 'center-stage',
+                    title: 'CenterStage Ad',
+                    device: 'Desktop',
+                    vertical: 'Retail & Fashion',
+                    creativeType: 'Video',
+                    description: 'Is a high-visibility fullscreen ad format designed to dominate attention. The ad expands to cover the entire screen, with your banner or video showcased at the center, ensuring the message remains the focal point of the user\'s experience.',
+                    features: [
+                        'Fullscreen impact: Content occupies the whole screen with a centered creative',
+                        'Versatile media: Works with both static images and videos'
+                    ]
+                },
+                {
+                    id: 'ad-carousel',
+                    title: 'AdCarousel',
+                    device: 'Desktop',
+                    vertical: 'E-commerce',
+                    creativeType: 'Banner',
+                    description: 'The AdCarousel is an interactive gallery-style ad that lets you display multiple images or videos in one space. Up to 8 slides can rotate automatically or be browsed by the user using arrows or swipe gestures. Perfect for showcasing products, brand stories, or campaign highlights in an engaging, scrollable format.',
+                    features: [
+                        'Customisable content: Mix images + videos in one experience',
+                        'Up to 8 slides with auto-rotate or manual navigation'
+                    ],
+                    previewUrl: '/ads/carousel/index.html'
+                },
+                {
+                    id: 'mobile-interstitial',
+                    title: 'Mobile Interstitial Takeover',
+                    device: 'Mobile',
+                    vertical: 'Automotive',
+                    creativeType: 'Video',
+                    description: 'High-impact, fullscreen ad format designed to deliver maximum visibility on mobile devices. It automatically plays your video or animated creative between content, ensuring strong user engagement and seamless performance. Perfect for brand storytelling, awareness campaigns, and product launches, this format creates an immersive, attention-grabbing experience without disrupting the user journey.',
+                    features: [
+                        'Fullscreen mobile experience',
+                        'Auto-play video or animated creative',
+                        'Seamless between-content placement'
+                    ],
+                    previewUrl: '/ads/mobile-interstitial/interstitial/interstitial.html'
+                },
+                {
+                    id: 'slide-up-footer',
+                    title: 'SlideUp Footer Ad',
+                    device: 'Desktop',
+                    vertical: 'Travel',
+                    creativeType: 'Banner',
+                    description: 'An interactive ad format that appears as a billboard at the bottom of the screen. On click or tap, it slides up to reveal an expanded overlay featuring an image, video, or rich media. It offers high visibility with minimal disruption, making it ideal for promotions, product highlights, or CTAs across both mobile and desktop.',
+                    features: [
+                        'Billboard-style bottom placement',
+                        'Slides up to reveal expanded content',
+                        'Works on both mobile and desktop'
+                    ]
+                },
+                {
+                    id: 'flip-ad',
+                    title: 'FlipAd',
+                    device: 'Desktop',
+                    vertical: 'FMCG',
+                    creativeType: 'Banner',
+                    description: 'An interactive, two-sided banner format that lets you showcase dual creative content in a single placement. It starts as a static banner, then flips to reveal a video after a user clicks or sets time. Users can close the video view, causing the banner to flip back to its original state. Compact yet dynamic, FlipAd combines motion and engagement to deliver a fresh, attention-grabbing experience.',
+                    features: [
+                        'Two-sided banner format',
+                        'Flips to reveal video on click or timer',
+                        'Reversible interaction'
+                    ]
+                },
+                {
+                    id: 'sticky-expand',
+                    title: 'StickyExpand Ad',
+                    device: 'Mobile',
+                    vertical: 'Food & Beverages',
+                    creativeType: 'Banner',
+                    description: 'Compact, fixed-position banners that stay visible while the user browses. On click or tap, the sticker expands into a fullscreen ad experience, revealing a larger banner, video, or interactive creative. This makes them both subtle in entry and powerful in impact.',
+                    features: [
+                        'Fixed-position while browsing',
+                        'Expands to fullscreen on interaction',
+                        'Subtle entry, powerful impact'
+                    ]
+                }
+            ];
+
+            // --- 2. Image Generators ---
+            
+            function getVisualHtml(type) {
+                switch (type) {
+                    case 'dynamic-expand':
+                        return '<img src="images/creative-banners/dynamic-expand-ad.png" alt="DynamicExpand Ad" class="showcase-card-image">';
+
+                    case 'scroll-activated':
+                        return '<img src="images/creative-banners/scroll-activated-ad.png" alt="Scroll Activated Ad" class="showcase-card-image">';
+
+                    case 'roll-explore':
+                        return '<img src="images/creative-banners/roll-explore-cube.png" alt="RollExplore Cube" class="showcase-card-image">';
+
+                    case 'canvas-ad':
+                        return '<img src="images/creative-banners/canvas-ad.png" alt="Canvas Ad" class="showcase-card-image">';
+
+                    case 'push-play':
+                        return '<img src="images/creative-banners/pushplay-ad.png" alt="PushPlay Ad" class="showcase-card-image">';
+                    
+                    case 'overlay-x':
+                        return '<img src="images/creative-banners/overlayX-ad.png" alt="OverlayX Ad" class="showcase-card-image">';
+
+                    case 'center-stage':
+                        return '<img src="images/creative-banners/center-stage-ad.png" alt="CenterStage Ad" class="showcase-card-image">';
+
+                    case 'ad-carousel':
+                        return '<img src="images/creative-banners/ad-carousel.png" alt="AdCarousel" class="showcase-card-image">';
+
+                    case 'mobile-interstitial':
+                        return '<img src="images/creative-banners/mobile-itersititail-takeover.png" alt="Mobile Interstitial Takeover" class="showcase-card-image">';
+                    
+                    case 'slide-up-footer':
+                        return '<img src="images/creative-banners/slideup-footer-ad.png" alt="SlideUp Footer Ad" class="showcase-card-image">';
+
+                    case 'flip-ad':
+                        return '<img src="images/creative-banners/flip-Ad.png" alt="FlipAd" class="showcase-card-image">';
+
+                    case 'sticky-expand':
+                        return '<img src="images/creative-banners/sticky-expand-ad.png" alt="StickyExpand Ad" class="showcase-card-image">';
+
+                    case 'ctv-video-ad':
+                        return '<img src="images/creative-banners/pushplay-ad.png" alt="CTV Video Ad" class="showcase-card-image">';
+
+                    case 'healthcare-banner':
+                        return '<img src="images/creative-banners/canvas-ad.png" alt="Healthcare Banner" class="showcase-card-image">';
+
+                    case 'real-estate-video':
+                        return '<img src="images/creative-banners/center-stage-ad.png" alt="Real Estate Video" class="showcase-card-image">';
+
+                    default:
+                        return '<img src="images/creative-banners/ad-carousel.png" alt="Ad Preview" class="showcase-card-image">';
+                }
+            }
+
+            // --- 3. Scroll-based flip for mobile/touch devices ---
+            let currentFlippedCard = null;
+            
+            function setupScrollFlip() {
+                // Check if device is touch-enabled
+                const isTouchDevice = 'ontouchstart' in window || navigator.maxTouchPoints > 0;
+                
+                if (isTouchDevice) {
+                    // Disconnect any existing observers
+                    if (window.showcaseObserver) {
+                        window.showcaseObserver.disconnect();
+                    }
+                    
+                    // Use Intersection Observer to detect when cards scroll into view
+                    const observerOptions = {
+                        root: null,
+                        rootMargin: '0px',
+                        threshold: 0.3 // Trigger when 30% of card is visible
+                    };
+                    
+                    window.showcaseObserver = new IntersectionObserver(function(entries) {
+                        entries.forEach(entry => {
+                            const $container = $(entry.target);
+                            if (entry.isIntersecting) {
+                                // Flip back the previously flipped card
+                                if (currentFlippedCard && currentFlippedCard[0] !== entry.target) {
+                                    currentFlippedCard.removeClass('scrolled-into-view');
+                                }
+                                // Flip the current card
+                                $container.addClass('scrolled-into-view');
+                                currentFlippedCard = $container;
+                            } else {
+                                // When card scrolls out of view, flip it back
+                                if (currentFlippedCard && currentFlippedCard[0] === entry.target) {
+                                    $container.removeClass('scrolled-into-view');
+                                    currentFlippedCard = null;
+                                }
+                            }
+                        });
+                    }, observerOptions);
+                    
+                    // Observe all cards
+                    $('.showcase-card-container').each(function() {
+                        window.showcaseObserver.observe(this);
+                    });
+                }
+            }
+            
+            // Function to reset all cards to front
+            function resetAllCards() {
+                $('.showcase-card-container').each(function() {
+                    const $container = $(this);
+                    $container.removeClass('scrolled-into-view');
+                    $container.find('.showcase-card-inner').removeClass('flipped');
+                });
+                currentFlippedCard = null;
+            }
+
+            // --- 4. Card Rendering (3D Flip) ---
+            function createCardHtml(ad) {
+                return `
+				<div class="col-md-6 col-lg-4">
+					<div class="showcase-card-container">
+						<div class="showcase-card-inner">
+                        
+                        <!-- Front Face -->
+							<div class="showcase-card-front">
+								<div class="showcase-card-content">
+									<h3 class="showcase-card-title">${ad.title}</h3>
+									<div class="showcase-card-visual">
+										<div class="showcase-card-visual-wrapper">
+                                        ${getVisualHtml(ad.id)}
+                                    </div>
+                                </div>
+									<div class="showcase-card-hint">
+										<span class="showcase-hint-text">Flip for details</span>
+                                </div>
+                            </div>
+                        </div>
+
+							<!-- Back Face -->
+							<div class="showcase-card-back">
+								<div class="showcase-card-back-content">
+									<div class="showcase-card-back-description">
+										<p class="showcase-card-back-text">
+                                            ${ad.description}
+                                        </p>
+                                    </div>
+									<div class="showcase-card-back-button-wrapper">
+										${ad.previewUrl ? 
+											`<a href="${ad.previewUrl}" target="_blank" rel="noopener noreferrer" class="btn btn-primary w-100 showcase-preview-btn">
+												<span>Preview</span>
+											</a>` :
+											`<button class="btn btn-primary w-100 showcase-preview-btn">
+												<span>Preview</span>
+											</button>`
+										}
+                                </div>
+                            </div>
+                        </div>
+
+						</div>
+                    </div>
+                </div>
+                `;
+            }
+
+            function renderGrid(data) {
+                const grid = $('#ad-grid');
+                const noResults = $('#no-results');
+                
+                grid.empty();
+                
+                if (data.length === 0) {
+					noResults.removeClass('d-none');
+                } else {
+					noResults.addClass('d-none');
+                    data.forEach(ad => {
+                        grid.append(createCardHtml(ad));
+                    });
+                }
+                
+                // Setup scroll flip after rendering
+                setTimeout(setupScrollFlip, 100);
+            }
+
+            // --- 5. Filter Logic ---
+            function filterAds() {
+                const term = $('#search-input').val().toLowerCase();
+                const vert = $('#vertical-select').val();
+                const creative = $('#creative-select').val();
+                const device = $('#device-select').val(); 
+
+                const filtered = adFormats.filter(ad => {
+                    const matchesSearch = ad.title.toLowerCase().includes(term);
+                    const matchesVertical = vert === 'All' || ad.vertical === vert;
+                    const matchesCreative = creative === 'All' || ad.creativeType === creative;
+                    const matchesDevice = !device || ad.device === device;
+
+                    return matchesSearch && matchesVertical && matchesCreative && matchesDevice;
+                });
+
+                renderGrid(filtered);
+            }
+
+            // Event Listeners
+            $('#search-input').on('input', filterAds);
+            $('#vertical-select, #creative-select, #device-select').on('change', filterAds);
+
+            $('#clear-filters').on('click', function() {
+                $('#search-input').val('');
+                $('#vertical-select').val('All');
+                $('#creative-select').val('All');
+				$('#device-select').val('');
+                filterAds();
+            });
+
+            // Card Click Flip Handler (in addition to hover)
+            $(document).on('click', '.showcase-card-container', function(e) {
+                e.stopPropagation();
+                const $container = $(this);
+                const $inner = $container.find('.showcase-card-inner');
+                
+                // Toggle flipped state on click
+                $inner.toggleClass('flipped');
+                
+                // Update current flipped card for scroll behavior
+                if ($inner.hasClass('flipped')) {
+                    currentFlippedCard = $container;
+                } else {
+                    if (currentFlippedCard && currentFlippedCard[0] === $container[0]) {
+                        currentFlippedCard = null;
+                    }
+                }
+            });
+            
+            // Click outside handler - reset all cards to front
+            $(document).on('click', function(e) {
+                // Check if click is outside any showcase card
+                if (!$(e.target).closest('.showcase-card-container').length) {
+                    resetAllCards();
+                }
+            });
+
+            // Initial Render
+            renderGrid(adFormats);
+            
+        });
+    </script>
+	
+	<!-- Common JS -->
+	<script type="text/javascript" src="js/common.js"></script>
+</body>
+</html>

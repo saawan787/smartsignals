@@ -1,0 +1,11 @@
+<div id="acunx">
+    <!-- <img src="%%VIEW_URL_UNESC%%" width="0" height="0" style="display: none" /> -->
+    <script type="text/javascript">
+        const cacheBuster = "%%CACHEBUSTER%%";
+        const adClickUrl = "%%CLICK_URL_UNESC%%";
+    </script>
+    <script type="module" src="https://smartsignals.acunexus.com/ads/interscroller/ad.js"></script>
+    <noscript>
+    <img src="https://smartsignals.acunexus.com/ads/fallbackAd.png"/>
+    </noscript>
+</div>
